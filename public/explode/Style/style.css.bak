@@ -1,0 +1,100 @@
+body{
+	background-color:#FFFFFF;
+}
+
+canvas{
+	width: 100%; 
+	height: 100%; 
+	position:absolute;
+	top:0px;
+	left:0px;
+	background-color: #FFFFFF00
+}
+
+#TestBtn01{
+	float: left;
+	position: absolute;
+	left:100;
+	z-index:9999;
+}
+
+#TestBtn02{
+	float: left;
+	position: absolute;
+	left:200;
+	z-index:9999;
+}
+
+#TestBtn03{
+	float: left;
+	position: absolute;
+	left:300;
+	z-index:9999;
+}
+
+#TestBtn04{
+	float: left;
+	position: absolute;
+	left:400;
+	z-index:9999;
+}
+
+#LoadingText {
+	animation: fadeInLoadingText ease 2s;
+	float: left;
+	position: absolute;
+	left: 0px;
+	top: 200px;
+	width:100%;
+	font-size:40px;
+	font-weight: bold;
+	color: #000;
+	text-align: center;
+}
+
+#GZMInfo{
+	float: left;
+	position: absolute;
+	top: 10px;
+	width:100%;
+	font-size:16px;
+	font-weight: bold;
+	color: #fff;
+	text-align: left;
+}
+
+@keyframes fadeInLoadingText {
+	0% {
+		opacity: 0;
+		top: 120px;
+		font-size: 60px;
+		filter: blur(10px);
+	}
+	100% {
+		opacity: 1;
+		top: 200px;
+		font-size: 40px;
+		filter: blur(0px);
+	}
+}
+
+@keyframes fadeOutAnimation {
+	0% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+	
+@keyframes fadeInCanvas {
+	0% {
+		opacity: 0;
+	}
+	50% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}

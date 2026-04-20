@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="Style/style.css">
+    <title>王坡巷道</title>
+    <script src="Babylon/babylon.js"></script>
+    <script src="Babylon/BabylonLoader.js"></script>
+    <script src="Babylon/babylonjs.postProcess.js"></script>
+</head>
+<body id="BG"  style="text-align: center">
+
+    <canvas id="renderCanvas"></canvas>
+
+    <div id="containerSel3DIcon" class="uiParent"></div>
+
+    <div id="containerNodeUI" class="uiParent"></div>
+
+    <template id="template_InfoIcon">
+        <div class="InfoIcon">
+            <img class="Icon">
+            <span></span>
+        </div>
+    </template>
+    <template id="template_SurvCamIcon">
+        <div class="SurvCamIcon">
+            <img class="Icon">
+            <img class="Handle">
+            <span></span>
+        </div>
+    </template>
+    <template id="template_Sel3DIcon">
+        <div class="Sel3DIcon">
+            <img class="Icon">
+            <img class="Handle">
+            <span></span>
+        </div>
+    </template>
+
+    <script>
+        // websocket地址
+        var wsAddressWangPo = "ws://10.200.206.90:8801";
+        //
+        var e_CF_Main = "{modbusSamples:401.4}.8462";   //eip coal flow main
+        var e_CF_3217_s = "{modbusSamples:407.4}.8462"; //eip coal flow 3217 start
+        var e_CF_3217_e = "{modbusSamples:407.4}.8462"; //eip coal flow 3217 end
+        var e_CF_3306_s = "{modbusSamples:419.4}.8462"; //eip coal flow 3306 start
+        var e_CF_3306_e = "{modbusSamples:419.4}.8462"; //eip coal flow 3306 end
+
+        //摄像机视角参数------------------------------------------------
+        var moveCenter = new BABYLON.Vector3(1.25, 0, 5.5);//可移动范围的中心
+        var moveDist = 15;//以中心点向外可移动的距离
+        //摄像机目标点定位到中心时的参数---------------------------------
+        var camLowerAlphaCenter = Math.PI * 0.75;
+        var camUpperAlphaCenter = Math.PI * 1.55;
+        var camAlphaCenter =  Math.PI * 1.15;
+
+        var camLowerBetaCenter = Math.PI * 0.0;
+        var camUpperBetaCenter = Math.PI * 0.25;
+        var camBetaCenter = Math.PI * 0.2;
+
+        var camLowerRadiusCenter = 3;
+        var camUpperRadiusCenter = 90;
+        var camRadiusCenter = 60;
+
+        var posTargetCenter = new BABYLON.Vector3(3, 0, -2);
+        //摄像机目标点定位到综采区域时的参数-----------------------------
+        var camLowerAlphaWorkArea = Math.PI * 0.75;
+        var camUpperAlphaWorkArea = Math.PI * 1.55;
+        var camAlphaWorkArea =  Math.PI * 1.15;
+
+        var camLowerBetaWorkArea = Math.PI * 0.0;
+        var camUpperBetaWorkArea = Math.PI * 0.25;
+        var camBetaWorkArea = Math.PI * 0.2;
+
+        var camLowerRadiusWorkArea = 3;
+        var camUpperRadiusWorkArea = 60;
+        var camRadiusWorkArea = 42;
+
+        var posTargetWorkArea = new BABYLON.Vector3(3.5, 0, 5);
+        //监控设备图标参数------------------------------------------------
+        //是否在开始时通过加载配置文件（infos/SurvCamInfos.conf）自动生成监控交互图标?
+        //如果该值为false，那么场景在一开始不会产生任何监控图标，所有监控图标依赖后期命令生成。
+        var useSurvCamConfigure = true;
+        //由主程序调用的方法，你可以根据需要修改或添加以下方法中的内容----------------------------------
+        //当所有内容加载完成时调用该方法，如果需要调用相关程序所提供的方法，应该在该方法执行之后再调用。
+        function onLoadingOver(){
+            console.log("LoadingOver!");
+        }
+        //当物体被选择时调用该方法。
+        function onSelected(id){
+			console.log({"selected":id});
+            window.parent.postMessage({"selected":id,"origin":"tunnelPage"}, "*");
+        }
+        //当鼠标经过物体时调用该方法。
+        function onHovered(id){
+            console.log({"hovered":id});
+        }
+        //鼠标点击到某个物体上时调用该方法，location是鼠标点击到物体上位置的绝对坐标。
+        function onGetHitLocation(location){
+            console.log(location);
+        }
+    </script>
+
+    <script type="module"  src="Script/TunnelPage.js"></script>
+    <script src="/bigview/js/tunnelpage.js"></script>
+</body>
+</html>

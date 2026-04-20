@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="Style/style.css">
+    <title>Document</title>
+    <script src="Babylon/Babylon.js"></script>
+    <script src="Babylon/BabylonLoader.js"></script>
+    <script src="Babylon/babylonjs.postProcess.js"></script>
+</head>
+<body id="BG"  style="text-align: center">
+
+    <canvas id="renderCanvas"></canvas>
+
+    <div id="containerSel3DIcon"></div>
+    <template id="template_Sel3DIcon">
+        <div class="Sel3DIcon">
+            <img src="Img/ZMKG.png">
+            <span ></span>
+        </div>
+    </template>
+
+    <script>
+        const equipmentPath = "EquipmentExplode/Model/CaiMeiJi/";
+        const equipmentNames = ["CMJ_ChiLunZu_Right.gltf"];
+        const camAlphaInit = Math.PI * 1.4;
+        const camBetaInit = Math.PI / 3.5;
+        const camRadiusInit = 15;
+        const camTargetInit = new BABYLON.Vector3(0, 0, 0);
+        const camAlphaExplode = Math.PI * 1.4;
+        const camBetaExplode = Math.PI / 4.5;
+        const camRadiusExplode = 40;
+        const camTargetExplode = new BABYLON.Vector3(0, 0, 0);
+
+        function OnSelected(id){
+			console.log({"selected":id});
+        }
+
+        function OnHovered(id){
+            console.log({"hovered":id});
+        }
+
+        function OnDoubleClicked(id){
+            console.log({"DoubleClick":id});
+        }
+
+    </script>
+    <script type="module"  src="EquipmentExplode/EquipmentExplode.js"></script>
+    <script src="/bigview/js/explode.js"></script>
+</body>
+</html>

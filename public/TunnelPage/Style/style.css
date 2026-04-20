@@ -1,0 +1,153 @@
+body{
+	background-color:#000723;
+}
+
+canvas{
+	width: 100%; 
+	height: 100%; 
+	position:absolute;
+	top:0px;
+	left:0px;
+	background-color: #000723;
+	z-index: -100;
+}
+
+.uiParent {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	overflow: clip;
+}
+
+.InfoIcon{
+	transform-origin: left bottom;
+	position: absolute;
+	text-align: center;
+	vertical-align: right;
+	pointer-events: auto;
+	cursor: pointer;
+	z-index: -99;
+}
+
+.InfoIcon .Icon{
+	width: 56px;
+	height: 56px;
+	vertical-align: middle;
+}
+
+.InfoIcon span{
+	font-size: 18px;
+	text-align: left;
+	vertical-align: middle;
+	text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.9);
+}
+
+.Sel3DIcon, .SurvCamIcon{
+	position: absolute;
+	pointer-events: auto;
+	cursor: pointer;
+	z-index: -99;
+
+	display: flex;  
+	align-items: center;
+	flex-direction: column;
+	transform: translateY(-40%);
+}
+
+.SurvCamIcon .Icon{
+	width: 32px;
+	height: 32px;
+	display: block;
+	transform: translateY(3%);
+}
+
+.SurvCamIcon .Handle{
+	width: 8px;
+	height: 16px;
+	display: block;
+}
+
+.SurvCamIcon span{
+	position: absolute;
+    left: calc(70%);
+    top: 100%;
+    transform: translateY(-90%);
+    white-space: nowrap; /* 防止文字换行 */
+
+	font-size: 12px;
+	color: #fff;
+	text-align: left;
+	vertical-align: top;
+	text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.9);
+
+	font-weight: bold;
+}
+
+.Sel3DIcon .Icon{
+	width: 48px;
+	height: 48px;
+	display: block;
+	transform: translateY(5%);
+}
+
+.Sel3DIcon .Handle{
+	width: 12px;
+	height: 36px;
+	display: block;
+}
+
+.Sel3DIcon span{
+	position: absolute;
+    left: calc(70%);
+    top: 100%;
+    transform: translateY(-90%);
+    white-space: nowrap; /* 防止文字换行 */
+
+	font-size: 16px;
+	/* color: #fff; */
+	text-align: left;
+	vertical-align: top;
+	text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.9);
+
+	font-weight: bold;
+}
+
+/* 图标默认半透明 + 过渡动画 */
+.Sel3DIcon .Icon,
+.Sel3DIcon .Handle {
+    opacity: 0.85;
+    transition: opacity 0.1s ease; /* 添加平滑过渡 */
+}
+
+.SurvCamIcon .Icon,
+.SurvCamIcon .Handle {
+    opacity: 0.6;
+    transition: opacity 0.1s ease; /* 添加平滑过渡 */
+}
+
+/* 文字默认隐藏 + 过渡动画 */
+.Sel3DIcon span {
+    opacity: 0.5;
+    /* visibility: hidden; */
+    transition: opacity 0.3s ease; /* 同步过渡效果 */
+}
+
+/* 文字默认隐藏 + 过渡动画 */
+.SurvCamIcon span {
+    opacity: 0;
+    /* visibility: hidden; */
+    transition: opacity 0.3s ease; /* 同步过渡效果 */
+}
+
+/* 悬停状态 */
+.Sel3DIcon:hover .Icon,
+.Sel3DIcon:hover .Handle,
+.SurvCamIcon:hover .Icon,
+.SurvCamIcon:hover .Handle,
+.Sel3DIcon:hover span,
+.SurvCamIcon:hover span {
+    opacity: 1;
+}

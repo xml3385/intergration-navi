@@ -1,0 +1,44 @@
+{
+    "listProgressZongCai": 
+    {
+        "zongCai3217":
+        {
+            "lengthDesign": 2145.5,
+            "cumulativeFootage": 0
+        },
+        "zongCai3306":
+        {
+            "lengthDesign": 2145.5,
+            "cumulativeFootage": 654
+        }
+    },
+    "listProgressJueJin": 
+    {
+        "jueJin3218HuiFengShunCao":
+        {
+            "lengthDesign": 835,
+            "cumulativeFootage": 486
+        },
+        "jueJin3218YunShuShunCao":
+        {
+            "lengthDesign": 902,
+            "cumulativeFootage": 600
+        },
+        "jueJin3305HuiFengShunCao":
+        {
+            "lengthDesign": 1720,
+            "cumulativeFootage": 1201
+        },
+        "jueJin3305WaSiZhiLi":
+        {
+            "lengthDesign": 1727,
+            "cumulativeFootage": 1704
+        }
+    },
+    "listInfoIcon":
+    {       
+        "coalFlowShowMain":"631.7 t/h",
+        "coalFlowShowZongCai3217": "301.5 t/h",
+        "coalFlowShowZongCai3306": "325.1 t/h"
+    }
+}
